@@ -1,7 +1,18 @@
 #include <iostream>
 #include <random>
 #include <chrono> // For high-precision time seeding
+#include <thread>
 using namespace std;
+
+void typeText(const std::string &text, int delayMs = 35)
+{
+    for (char c : text)
+    {
+        std::cout << c << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(delayMs));
+    }
+    std::cout << '\n';
+}
 
 class Character
 {
@@ -72,13 +83,14 @@ private:
         int ptsRemaining = 2;
         while (ptsRemaining > 0)
         {
-            cout << "Pick where to invest the points and enter the number of points.  1. Strength 2. Intelligence 3. Dexterity. " << endl
-                 << endl;
+            typeText("Pick where to invest the points and enter the number of points.  1. Strength 2. Intelligence 3. Dexterity. ");
+            // cout << "Pick where to invest the points and enter the number of points.  1. Strength 2. Intelligence 3. Dexterity. " << endl
+                //  << endl;
             int statChoice;
-            cout << "Choose your stat: 1. 2. or 3.: ";
+            typeText("Choose your stat: 1. 2. or 3.: ");
             cin >> statChoice;
             int ptsinput;
-            cout << "Enter the number of points to input 1. or 2.: ";
+            typeText("Enter the number of points to input 1. or 2.: ");
             cin >> ptsinput;
             if (statChoice < 1 || statChoice > 3 || ptsinput < 1 || ptsinput > 2)
             {
@@ -371,15 +383,19 @@ public:
     {
         this->p = player;
 
-        cout << endl
-             << "You find yourself staring at the mouth of a giant cave. "
-             << "According to the map you recovered from the chest in that tavern, "
-             << "this is where the sword of the king's paladin is kept, along with his treasures."
-             << endl;
+        cout << endl;
+        typeText("You find yourself staring at the mouth of a giant cave. "
+                 "According to the map you recovered from the chest in that tavern, "
+                 "this is where the sword of the king's paladin is kept, along with his treasures.");
+        //  << "You find yourself staring at the mouth of a giant cave. "
+        //  << "According to the map you recovered from the chest in that tavern, "
+        //  << "this is where the sword of the king's paladin is kept, along with his treasures."
+        //  << endl;
 
-        cout << endl
-             << "What do you do?" << endl
-             << "1. Enter the cave." << endl
+        cout << endl;
+        typeText("What do you do?");
+        //  << "What do you do?" << endl
+        cout << "1. Enter the cave." << endl
              << "2. Look around." << endl;
 
         int choice;
@@ -387,9 +403,9 @@ public:
 
         if (choice == 1)
         {
-            cout << endl
-                 << "You grip your torch, check your gear, take a breath and..."
-                 << endl;
+            cout << endl;
+            typeText("You grip your torch, check your gear, take a breath and...");
+            //  << "You grip your torch, check your gear, take a breath and..."
             incantationRecognized = false;
         }
 
@@ -412,40 +428,48 @@ public:
 
             if (finalRolledNumber >= 14)
             {
-                cout << endl
-                     << "You notice a carving on the wall, written in a strange language, "
-                     << "but you recognize a few words written in   elven script that read as an incantation of sorts. This can be useful. "
-                     << endl;
+                cout << endl;
+                typeText("You notice a carving on the wall, written in a strange language, "
+                         "but you recognize a few words written in elven script that read as an incantation of sorts. This can be useful.");
+                    //  << "You notice a carving on the wall, written in a strange language, "
+                    //  << "but you recognize a few words written in   elven script that read as an incantation of sorts. This can be useful. "
+                    //  << endl;
                 incantationRecognized = true;
             }
             else
             {
-                cout << endl
-                     << "You notice a carving on the wall, written in a strange language, "
-                     << "but you can't recognize it."
-                     << endl;
+                cout << endl;
+                typeText("You notice a carving on the wall, written in a strange language, "
+                         "but you can't recognize it.");
+                    //  << "You notice a carving on the wall, written in a strange language, "
+                    //  << "but you can't recognize it."
+                    //  << endl;
                 incantationRecognized = false;
             }
         }
 
-        // cout << endl
-        //      << "incantation recognized? " << incantationRecognized;
-        cout << endl
-             << "You venture forth." << endl;
-        cout << endl
-             << "You step on a pressure plate. A trap.... words float before you asking an incantation" << endl;
+        cout << endl;
+        typeText("You venture forth.");
+            //  << "You venture forth." << endl;
+        // End of Entrance area
+
+        // inside the cave:
+        cout << endl;
+        typeText("You walk through the cave, the walls are damp and the air is thick. You hear a click beneath your foot."
+                    "A trap.... words in elvish float before you asking an incantation to be spoken.");
+            //  << "You walk through the cave, the walls are damp and the air is thick. You hear a click beneath your foot." << endl
+            //  << "You step on a pressure plate." << endl;
 
         if (incantationRecognized == true)
         {
-            cout << endl
-                 << "You speak the incantation you recognized earlier and the words fade away and the quiet return" << endl;
+            cout << endl;
+            typeText("You speak the incantation you recognized earlier and the words fade away and the quiet return");
+                //  << "You speak the incantation you recognized earlier and the words fade away and the quiet return" << endl;
         }
         else
         {
             Trap(p);
         }
-
-        // End of Entrance area
     }
 };
 class Game
@@ -460,12 +484,14 @@ public:
     void StartGame()
     {
         // Building the character
-        cout << endl
-             << "Welcome!!" << endl
-             << endl;
-        cout << endl
-             << "to start off please build your character: " << endl
-             << endl;
+        cout << endl;
+        typeText("Welcome to the Text RPG Game!");
+        //  << "Welcome!!" << endl
+        //  << endl;
+        cout << endl;
+        typeText("To start off please build your character: ");
+        //  << "to start off please build your character: " << endl
+        //  << endl;
         player.BuildPlayer();
 
         //  level 1.
@@ -504,7 +530,6 @@ int main()
     // game.StartTutorial();
     return 0;
 }
-
 void checkRoll()
 {
     int res = DiceRoll();
