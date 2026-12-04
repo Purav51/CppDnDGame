@@ -85,7 +85,7 @@ private:
         {
             typeText("Pick where to invest the points and enter the number of points.  1. Strength 2. Intelligence 3. Dexterity. ");
             // cout << "Pick where to invest the points and enter the number of points.  1. Strength 2. Intelligence 3. Dexterity. " << endl
-                //  << endl;
+            //  << endl;
             int statChoice;
             typeText("Choose your stat: 1. 2. or 3.: ");
             cin >> statChoice;
@@ -387,14 +387,9 @@ public:
         typeText("You find yourself staring at the mouth of a giant cave. "
                  "According to the map you recovered from the chest in that tavern, "
                  "this is where the sword of the king's paladin is kept, along with his treasures.");
-        //  << "You find yourself staring at the mouth of a giant cave. "
-        //  << "According to the map you recovered from the chest in that tavern, "
-        //  << "this is where the sword of the king's paladin is kept, along with his treasures."
-        //  << endl;
 
         cout << endl;
         typeText("What do you do?");
-        //  << "What do you do?" << endl
         cout << "1. Enter the cave." << endl
              << "2. Look around." << endl;
 
@@ -405,7 +400,6 @@ public:
         {
             cout << endl;
             typeText("You grip your torch, check your gear, take a breath and...");
-            //  << "You grip your torch, check your gear, take a breath and..."
             incantationRecognized = false;
         }
 
@@ -431,9 +425,6 @@ public:
                 cout << endl;
                 typeText("You notice a carving on the wall, written in a strange language, "
                          "but you recognize a few words written in elven script that read as an incantation of sorts. This can be useful.");
-                    //  << "You notice a carving on the wall, written in a strange language, "
-                    //  << "but you recognize a few words written in   elven script that read as an incantation of sorts. This can be useful. "
-                    //  << endl;
                 incantationRecognized = true;
             }
             else
@@ -441,34 +432,47 @@ public:
                 cout << endl;
                 typeText("You notice a carving on the wall, written in a strange language, "
                          "but you can't recognize it.");
-                    //  << "You notice a carving on the wall, written in a strange language, "
-                    //  << "but you can't recognize it."
-                    //  << endl;
                 incantationRecognized = false;
             }
         }
 
         cout << endl;
         typeText("You venture forth.");
-            //  << "You venture forth." << endl;
         // End of Entrance area
-
+    }
+    void CaveArea(Player *player)
+    {
+        this->p = player;
         // inside the cave:
         cout << endl;
-        typeText("You walk through the cave, the walls are damp and the air is thick. You hear a click beneath your foot."
-                    "A trap.... words in elvish float before you asking an incantation to be spoken.");
-            //  << "You walk through the cave, the walls are damp and the air is thick. You hear a click beneath your foot." << endl
-            //  << "You step on a pressure plate." << endl;
+        typeText("You walk through the cave, the walls are damp and the air is thick.");
+        typeText("Your torch seems to be the only light source as you descend deeper into the cave."
+                 "After a certain point, the mouth of the cave had become a distant small point far away."
+                 "As your eyes adjust to the dark you start to notice some broken statues on the floor. They seem to be of some sort of elven warriors, but they are broken and shattered. You notice a few more statues sorrunding the area");
+        typeText("Would you like to examine the statues more closely? 1. Yes 2. No");
+        int choice;
+        cin >> choice;
 
-        if (incantationRecognized == true)
+        if (choice == 1)
         {
             cout << endl;
-            typeText("You speak the incantation you recognized earlier and the words fade away and the quiet return");
+            typeText("You examine the statues and notice that they are all broken and shattered, You hear a click beneath your foot and a trap is triggered.");
+            typeText("You notice some words in elvish floating before you, asking for an incantation to be spoken.");
+            if (incantationRecognized == true)
+            {
+                cout << endl;
+                typeText("You speak the incantation you recognized earlier and the words fade away and the quiet return");
                 //  << "You speak the incantation you recognized earlier and the words fade away and the quiet return" << endl;
+            }
+            else
+            {
+                Trap(player);
+            }
         }
         else
         {
-            Trap(p);
+            cout << endl;
+            typeText("You decide to ignore the statues and continue on your way.");
         }
     }
 };
@@ -496,6 +500,7 @@ public:
 
         //  level 1.
         lvl1.Entrance(&player);
+        lvl1.CaveArea(&player);
     }
 
     // Combat Mechanics
