@@ -2,15 +2,30 @@
 #include <random>
 #include <chrono> // For high-precision time seeding
 #include <thread>   
+#include <conio.h>
 using namespace std;
 
 void typeText(const std::string &text, int delayMs = 35)
 {
-    for (char c : text)
+    for (size_t i = 0; i < text.length(); i++)
     {
-        std::cout << c << std::flush;
-        std::this_thread::sleep_for(std::chrono::milliseconds(delayMs));
+        // Check if a key has been pressed
+        if (_kbhit())
+        {
+            _getch(); // Consume the key press
+
+            // Print the remaining text immediately
+            std::cout << text.substr(i);
+            break;
+        }
+
+        std::cout << text[i] << std::flush;
+
+        std::this_thread::sleep_for(
+            std::chrono::milliseconds(delayMs)
+        );
     }
+
     std::cout << '\n';
 }
 
