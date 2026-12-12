@@ -3,8 +3,6 @@
 #include <iostream>
 #include <random>
 #include <chrono> // For high-precision time seeding
-#include <thread>
-#include "testPlayer.h"
 using namespace std;
 
 int DiceRoll()
