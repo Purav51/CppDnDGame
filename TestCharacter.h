@@ -5,7 +5,7 @@
 #include <conio.h>
 using namespace std;
 
-void typeText(const std::string &text, int delayMs = 35)
+void typeText(const std::string &text, int delayMs = 25)
 {
     for (size_t i = 0; i < text.length(); i++)
     {
@@ -28,6 +28,7 @@ void typeText(const std::string &text, int delayMs = 35)
 
     std::cout << '\n';
 }
+//The function above was written using Gemini.
 
 class Character
 {

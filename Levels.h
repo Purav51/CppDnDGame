@@ -38,7 +38,6 @@ void TrapMechanic(Player &player)
              << "You avoid the trap sucessfuly." << endl;
     }
 }
-
 class Level1
 {
 private:
@@ -63,10 +62,16 @@ public:
         typeText("What do you do?");
         cout << "1. Enter the cave." << endl
              << "2. Look around." << endl;
-
         int choice;
-        cin >> choice;
+        do
+        {
+            cin >> choice;
+            if (choice != 1 && choice != 2)
+            {
+                cout << "Incorrect Choice. Please pick between options 1 or 2 and type the corresponding number." << endl;
+            }
 
+        } while (choice != 1 && choice != 2);
         if (choice == 1)
         {
             cout << endl;
@@ -74,7 +79,7 @@ public:
             incantationRecognized = false;
         }
 
-        if (choice == 2)
+        else if (choice == 2)
         {
             int intelligenceModifier = p->GetIntelligence() - 8;
             cout << endl
@@ -106,8 +111,8 @@ public:
                 incantationRecognized = false;
             }
         }
-
         cout << endl;
+
         typeText("You venture forth.");
         // End of Entrance area
     }
@@ -122,8 +127,15 @@ public:
                  "As your eyes adjust to the dark you start to notice some broken statues on the floor. They seem to be of some sort of elven warriors, but they are broken and shattered. You notice a few more statues sorrunding the area");
         typeText("Would you like to examine the statues more closely? 1. Yes 2. No");
         int choice;
-        cin >> choice;
+        do
+        {
+            cin >> choice;
+            if (choice != 1 && choice != 2)
+            {
+                cout << "Incorrect Choice. Please pick between options 1 or 2 and type the corresponding number." << endl;
+            }
 
+        } while (choice != 1 && choice != 2);
         if (choice == 1)
         {
             cout << endl;
@@ -133,7 +145,6 @@ public:
             {
                 cout << endl;
                 typeText("You speak the incantation you recognized earlier and the words fade away and the quiet return");
-                //  << "You speak the incantation you recognized earlier and the words fade away and the quiet return" << endl;
             }
             else
             {
@@ -275,7 +286,15 @@ public:
                      "2. Tip toe around to dodge the spectre's attacks (Dexterity check) \n"
                      "Make a pick (1 or 2): ");
             int choice;
-            cin >> choice;
+            do
+            {
+                cin >> choice;
+                if (choice != 1 && choice != 2)
+                {
+                    cout << "Incorrect Choice. Please pick between options 1 or 2 and type the corresponding number." << endl;
+                }
+
+            } while (choice != 1 && choice != 2);
             if (choice == 1)
             {
                 int intelligenceModifier = p->GetIntelligence() - 8;
@@ -366,7 +385,7 @@ public:
             cin >> choice;
             if (choice == 1)
             {
-                typeText("The marble sure has an exquisite look to it, but with what ou've had to expereince in this cave so far... it may be better to leave it.");
+                typeText("The marble sure has an exquisite look to it, but with what ou've had to expereince in this cave so far... \n it may be better to leave it.");
                 pickedUpMarble = false;
                 correctOptionInput = true;
             }
@@ -380,7 +399,8 @@ public:
             else
             {
                 cout << endl
-                     << "incorrect choice please pick between 1 or 2" << endl;
+                     << "incorrect choice please pick between 1 or 2 \n"
+                     << endl;
                 correctOptionInput = false;
             }
         }
@@ -390,21 +410,26 @@ public:
         int choice;
         bool feetPlanted = false;
         bool PaladinConvinced = false;
+
         p = player;
         typeText("You see at the edge of the room an outline of what seems like a massive statue. \n"
                  "As you approach the light from your torch makes it clear that it is indeed a statue of the King's paladin himself. \n"
-                 "The pose of the statue depicts the paladin standing straight with his legendary sword held firmly in his hand, his head wearing his helm looking down as if straight at you, Even on a statue made of rocks the details on the armor portions are impressive you walk around the statue to examine it's make when you feel a small rumble in your feet. \n"
+                 "The pose of the statue depicts the paladin standing straight with his legendary sword held firmly in his hand. \n His head wearing his helm looking down as if straight at you. \n Even on a statue made of rocks the details on the armor portions are impressive you walk around the statue to examine it's make when you feel a small rumble in your feet. \n"
                  "Your turn to see a rock wall slowly opening up behind you to reveal what you have been seeking since the start of this little adventure. \n"
-                 "Tucked within a rock formation, the sword of the king's paladin lay shining bright by reflecting the bounding light hitting through the cracks and on the base of that rock is the chest filled with gold and gemstones of elven make. \n");
+                 "Tucked within a rock formation, the sword of the king's paladin lay shining bright by reflecting the bounding light hitting through the cracks. \n On the base of that rock is the chest filled with gold and gemstones of elven make. \n");
         typeText("What wold you like to do? \n"
                  "1. Check the doorway for traps \n"
                  "2. Go and get the tressure ofcourse! \n");
-        cin >> choice;
-        // while (choice != 1 && choice != 2)
-        // {
-        //     cout << endl
-        //          << "incorrect option please pick between 1 or 2.";
-        // }
+
+        do
+        {
+            cin >> choice;
+            if (choice != 1 && choice != 2)
+            {
+                cout << "Incorrect Choice. Please pick between options 1 or 2 and type the corresponding number." << endl;
+            }
+
+        } while (choice != 1 && choice != 2);
         if (choice == 1)
         {
             cout << endl
@@ -439,9 +464,7 @@ public:
             typeText("You walk up to the chest but as you get closer yo unotice the outlines of some runes, you feel a small sense of static current on your feet and then you can't move them around. \n");
             feetPlanted = true;
         }
-
         typeText("the cave starts to rubble and as you look behind you you see the walls start to crack and the light starts to enter the cave and hits the statue... \n it starts to crack and crumble and then it bursts... \n out comes a tall figure weilding a spectral sword that looks just like the one on the rock formation. \n he dives straight at you with grace and does a wild swing of his sword. \n");
-
         if (feetPlanted == true)
         {
             typeText("You are unable to move your feet and the spectral sword hits you for 22 points of damage. \n");
@@ -453,20 +476,25 @@ public:
         {
             typeText("You dive to the side and avoid the swing but it does manage to conenct to the cloth of your shoulder ripping it but you manage to avoid to avoid the strike. \n");
         }
-
         typeText("The paladin then stands straight and speaks \n"
                  "A human. You managed to find this place and you even bothered to check inside, very commendable. \n"
                  "So.. Do you need the sword or the treasure? \n");
+
         int choice2;
         cout << endl
              << "1. Sword." << endl
              << "2. Treasure" << endl
              << "3. None" << endl;
-        cin >> choice2;
-        // while (choice2 != 1 || choice != 2 || choice != 3)
-        // {
-        //     cout << "pick between 1, 2 or 3";
-        // }
+        do
+        {
+            cin >> choice2;
+            if (choice2 != 1 && choice2 != 2 && choice2 != 3)
+            {
+                cout << "Incorrect Choice. Please pick between options 1 or 2 and type the corresponding number." << endl;
+            }
+
+        } while (choice2 != 1 && choice2 != 2 && choice2 != 3);
+
         switch (choice2)
         {
         case 1:
@@ -496,7 +524,6 @@ public:
             PaladinConvinced = true;
             break;
         }
-
         case 2:
         {
             if (pickedUpMarble == true)
@@ -543,13 +570,9 @@ public:
             cout << endl
                  << "1. A gem." << endl
                  << "2. A candle " << endl
-                 << "3. Sand";
+                 << "3. Sand" <<endl;
+            typeText("Make your pick....\n");
             cin >> RiddleAns;
-            // while (RiddleAns != 1 || RiddleAns != 2 || RiddleAns != 3)
-            // {
-            //     cout << endl
-            //          << "incorrect option please pick between 1 or 2 or 3.";
-            // }
             if (RiddleAns != 2)
             {
                 typeText("Wrong Answer. \n"
@@ -567,6 +590,16 @@ public:
         default:
             cout << "Invalid choice. Please select 1, 2 or 3." << endl;
             break;
+        }
+        if (PaladinConvinced == true)
+        {
+            typeText("Well... You have certainly proved yourself. My sword is yours. \n"
+            "The ghost of the paladin shines bright blue and with an almost blinding flash it fades away. \n"
+            "The Runes on the treasure chests disappear and the sword is now yours. Congratulations. \n");
+        }
+        else
+        {
+            typeText("You fail to convince the paladin.\n");
         }
     }
 };

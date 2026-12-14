@@ -4,8 +4,9 @@
 #include <thread>
 #include <chrono>
 #include <conio.h>
+using namespace std;
 
-void typeText(const std::string &text, int delayMs = 35)
+void typeText(const string &text, int delayMs = 35)
 {
     for (size_t i = 0; i < text.length(); i++)
     {
@@ -15,19 +16,21 @@ void typeText(const std::string &text, int delayMs = 35)
             _getch(); // Consume the key press
 
             // Print the remaining text immediately
-            std::cout << text.substr(i);
+            cout << text.substr(i);
             break;
         }
 
-        std::cout << text[i] << std::flush;
+        cout << text[i] << flush;
 
-        std::this_thread::sleep_for(
-            std::chrono::milliseconds(delayMs)
+        this_thread::sleep_for(
+            chrono::milliseconds(delayMs)
         );
     }
 
-    std::cout << '\n';
+    cout << '\n';
 }
+
+//The function above was written using GPT.
 
 int main(){
     typeText("test 1: Simple Skip.... 1 typeText welcome to the game this is a test implementation for the skip text functionality. \n");
