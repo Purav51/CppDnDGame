@@ -8,6 +8,7 @@ private:
     Level1 lvl1;
     Level2 lvl2;
     Level3 lvl3;
+
 public:
     void StartGame()
     {
@@ -18,25 +19,36 @@ public:
         typeText("To start off please build your character: ");
         player.BuildPlayer();
 
-        do
-        {
-            //  level 1.
-            lvl1.Entrance(&player);
-            lvl1.CaveArea(&player);
-    
-            // level 2.
-            lvl2.MassiveDoor(&player);
-            lvl2.Passageway(&player);
-    
-            //level 3.
-            lvl3.OldHall(&player);
-            lvl3.FinalGaurdian(&player);
-        } while (player.GetHealth() > 0);
+        // Level 1
+        lvl1.Entrance(&player);
 
+        if (player.GetHealth() > 0)
+            lvl1.CaveArea(&player);
+
+        // Level 2
+        if (player.GetHealth() > 0)
+            lvl2.MassiveDoor(&player);
+
+        if (player.GetHealth() > 0)
+            lvl2.Passageway(&player);
+
+        // Level 3
+        if (player.GetHealth() > 0)
+            lvl3.OldHall(&player);
+
+        if (player.GetHealth() > 0)
+            lvl3.FinalGaurdian(&player);
+
+        // End game
         if (player.GetHealth() <= 0)
         {
-            cout << endl << "Game Over!" <<endl;
+            cout << endl
+                 << "Game Over!" << endl;
         }
-        
+        else
+        {
+            cout << endl;
+            typeText("Congratulations! You have completed your adventure!");
+        }
     }
 };
