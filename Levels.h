@@ -38,6 +38,10 @@ void TrapMechanic(Player &player)
              << "You avoid the trap sucessfuly." << endl;
     }
 }
+void Trap(Player *player)
+{
+    TrapMechanic(*player);
+}
 class Level1
 {
 private:

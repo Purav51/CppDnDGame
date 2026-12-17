@@ -1,7 +1,9 @@
 #pragma once
+#include <iostream>
+#include <string>
 #include <random>
-#include <chrono> // For high-precision time seeding
-#include <thread>   
+#include <chrono>
+#include <thread>
 #include <conio.h>
 using namespace std;
 

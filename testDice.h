@@ -2,6 +2,7 @@
 #include <iostream>
 #include <random>
 #include <chrono> // For high-precision time seeding
+#include <cstdint>
 using namespace std;
 
 int DiceRoll()
