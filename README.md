@@ -105,7 +105,7 @@ A precompiled Windows build will be provided through GitHub Releases.
 2. Download the latest game ZIP file.
 3. Extract the contents to your preferred location.
 4. Open the extracted game folder in your terminal (PowerShell or Command Prompt) Execute:
-`.\TextRPG.exe.`
+`.\TextRPG.exe.` OR Simply double click the executable it should work just fine.
 No C++ development environment is required to play the precompiled version.
 
 ### Option 2 – Build from Source
