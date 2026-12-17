@@ -481,7 +481,7 @@ public:
                  "So.. Do you need the sword or the treasure? \n");
 
         int choice2;
-        cout << endl
+        cout << endl << "Choose your answer" << endl
              << "1. Sword." << endl
              << "2. Treasure" << endl
              << "3. None" << endl;
@@ -519,7 +519,7 @@ public:
             {
                 typeText("You take your dagger out but the impact from the sword was too great dealing 2 points of damage.");
                 p->ReduceHealth(2);
-                cout << "your health is: " << p->GetHealth();
+                cout << "your health is: " << p->GetHealth() <<endl;
             }
             PaladinConvinced = true;
             break;
@@ -555,7 +555,7 @@ public:
             {
                 typeText("You see the strike and try to dodge but it lands dealing 2 points of damage.");
                 p->ReduceHealth(2);
-                cout << "your health is: " << p->GetHealth();
+                cout << "your health is: " << p->GetHealth() <<endl;
             }
             PaladinConvinced = true;
             break;
@@ -564,7 +564,7 @@ public:
         {
             typeText("Is that so? well then let me give you a riddle. \n"
                      "The old elf rests both hands upon the pommel of his sword. His eyes, though clouded with age, remain sharp. \n he then speaks softly but with composure."
-                     "I am born when darkness draws near, \n Yet I perish when the dawn is clear. \n I have no voice, yet I guide the lost, \n And those who follow me must count the cost. \n I can be held, but never owned, \n I can be shared, but never grown. \n What am I?");
+                     "\n\nI am born when darkness draws near, \n Yet I perish when the dawn is clear. \n I have no voice, yet I guide the lost, \n And those who follow me must count the cost. \n I can be held, but never owned, \n I can be shared, but never grown. \n What am I?");
 
             int RiddleAns;
             cout << endl
@@ -578,7 +578,7 @@ public:
                 typeText("Wrong Answer. \n"
                          "The Paladin strikes dealing 2 points of damage");
                 p->ReduceHealth(2);
-                cout << "your health is: " << p->GetHealth();
+                cout << "your health is: " << p->GetHealth() <<endl;
             }
             else
             {
