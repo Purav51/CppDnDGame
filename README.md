@@ -100,11 +100,11 @@ Players must prove themselves through a series of challenges involving strength,
 
 A precompiled Windows build will be provided through GitHub Releases.
 
-1. Navigate to the [Releases](YOUR_RELEASE_LINK_HERE) section of this repository.
+1. Navigate to the [Releases](https://github.com/Purav51/CppDnDGame/releases/tag/version-1)section of this repository.
 2. Download the latest game ZIP file.
 3. Extract the contents to your preferred location.
-4. Run `CppDnDGame.exe` to start playing.
-
+4. Open the extracted game folder in your terminal (PowerShell or Command Prompt) Execute:
+`.\TextRPG.exe.`
 No C++ development environment is required to play the precompiled version.
 
 ### Option 2 – Build from Source
