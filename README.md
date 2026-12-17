@@ -11,7 +11,8 @@ The game features three levels, each presenting different encounters, challenges
 
 <!-- Add your gameplay video or GIF here -->
 
-**Gameplay Demo:** [Watch the gameplay demonstration](YOUR_VIDEO_LINK_HERE)
+**Gameplay Demo:** [Watch the gameplay demonstration]<img width="2558" height="1438" alt="Demo_Video (1)" src="https://github.com/user-attachments/assets/109e7b9e-bdc3-4503-a10e-37a9c0cf3e1f" />
+
 
 ## Features
 
