@@ -3,7 +3,7 @@
 #include <random>
 #include "testPlayer.h"
 #include "testDice.h"
-using namespace std;
+using namespace std; 
 void TrapMechanic(Player &player)
 {
     cout << endl
@@ -518,14 +518,15 @@ public:
             {
                 typeText("despite only carring a simple knife, you manage to parry the incoming blow and with the right timing you swing the dagger to hit the paladin. \n The paladin recoils and returns to his original stance. \n he looks at you and says: \n"
                          "well struck Human. Ateast you are good with a blade. \n");
+                         PaladinConvinced = true;
             }
             else
             {
                 typeText("You take your dagger out but the impact from the sword was too great dealing 2 points of damage.");
-                p->ReduceHealth(2);
                 cout << "your health is: " << p->GetHealth() <<endl;
+                p->ReduceHealth(20);
+                PaladinConvinced = false;
             }
-            PaladinConvinced = true;
             break;
         }
         case 2:
@@ -554,14 +555,15 @@ public:
                 typeText("You see the incoming strike and time your side step to avoid the strike \n"
                          "The paladin straightens and returns to his original stance. \n"
                          "Well done. Quick you are. \n");
+                         PaladinConvinced = true;
             }
             else
             {
                 typeText("You see the strike and try to dodge but it lands dealing 2 points of damage.");
-                p->ReduceHealth(2);
                 cout << "your health is: " << p->GetHealth() <<endl;
+                p->ReduceHealth(20);
+                PaladinConvinced = false;
             }
-            PaladinConvinced = true;
             break;
         }
         case 3:
@@ -603,7 +605,14 @@ public:
         }
         else
         {
-            typeText("You fail to convince the paladin.\n");
+            typeText("You fail to convince the paladin.\n"
+            "He teleports you outside of the dungeon\n");
+
+            if (pickedUpMarble == true)
+            {
+                typeText("Atleast you did not come up empty handed... \n"
+                "You take put the marble... \n It may not be a legendary sword but it is a little less than a fortune \n");
+            }    
         }
     }
 };
